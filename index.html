@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prepare the Way — 2,000 Years of Catholic Commentary on the Advent Readings</title>
+<meta name="description" content="An interactive explorer of historical Catholic commentary — Fathers, monks, schoolmen and the modern Church — on the readings for the Second Sunday of Advent, Year B: Isaiah 40, Psalm 85, 2 Peter 3 and Mark 1.">
+<meta property="og:title" content="Prepare the Way — 2,000 Years of Catholic Commentary on the Advent Readings">
+<meta property="og:description" content="Verse by verse through Isaiah 40, Psalm 85, 2 Peter 3 and Mark 1 with Irenaeus, Chrysostom, Augustine, Gregory, Bede, Bernard, Aquinas and the modern Church. Direct quotations from public-domain translations, clearly distinguished from summaries.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#170f24; --bg2:#1f1433; --card:#251838; --card2:#2b1d42;
+    --line:#42305f; --parchment:#f2e7c9; --parchment-dim:#c9ba93; --ink-on-parchment:#2c2113;
+    --gold:#c9a227; --gold-bright:#eccd6d; --violet:#8a6fc9; --violet-deep:#5b3a8e;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1100px 500px at 50% -120px, #342152 0%, rgba(52,33,82,0) 60%),
+      linear-gradient(180deg, var(--bg2) 0%, var(--bg) 340px);
+    color:var(--parchment);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    line-height:1.6; min-height:100vh;
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:0 20px 70px;}
+  header{text-align:center; padding:52px 10px 8px;}
+  .eyebrow{letter-spacing:.34em; text-transform:uppercase; font-size:.72rem; color:var(--gold); }
+  h1{font-size:clamp(2rem,5.4vw,3.4rem); font-weight:normal; line-height:1.15; margin:.35em 0 .3em; color:#f7efdb;}
+  h1 em{color:var(--gold-bright); font-style:italic;}
+  .subtitle{max-width:760px; margin:0 auto; color:var(--parchment-dim); font-size:1.02rem;}
+  .candles{display:flex; justify-content:center; align-items:flex-end; gap:34px; margin:30px 0 6px; height:120px;}
+  .candle{position:relative; width:30px; border-radius:6px 6px 3px 3px;
+    background:linear-gradient(90deg,#4a2c78,#6d4bab 45%,#54368a);
+    box-shadow:inset -5px 0 8px rgba(0,0,0,.35), 0 0 22px rgba(122,84,199,.25);}
+  .candle.c1{height:86px;} .candle.c2{height:64px;}
+  .candle::before{content:""; position:absolute; top:-7px; left:50%; transform:translateX(-50%);
+    width:3px; height:8px; background:#1c1426; border-radius:2px;}
+  .flame{position:absolute; top:-30px; left:50%; transform:translateX(-50%); width:16px; height:26px;
+    background:radial-gradient(50% 62% at 50% 68%, #fff6c9 0%, #ffd94d 34%, #ff9d2e 62%, rgba(255,120,20,0) 78%);
+    border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+    filter:drop-shadow(0 0 12px rgba(255,180,60,.85)); animation:flick 2.6s ease-in-out infinite; transform-origin:50% 90%;}
+  .candle.c2 .flame{animation-delay:-1.3s;}
+  @keyframes flick{0%,100%{transform:translateX(-50%) scale(1) rotate(-1.2deg);} 30%{transform:translateX(-52%) scale(1.05,1.12) rotate(1.4deg);} 55%{transform:translateX(-48%) scale(.96,.94) rotate(-2deg);} 80%{transform:translateX(-51%) scale(1.03,1.08) rotate(1deg);}}
+  .candle-note{font-size:.8rem; color:var(--parchment-dim); font-style:italic; margin-top:2px;}
+  .legend{max-width:820px; margin:26px auto 4px; background:rgba(37,24,56,.75); border:1px solid var(--line);
+    border-radius:12px; padding:14px 18px; font-size:.92rem; color:var(--parchment-dim); text-align:left;}
+  .legend strong{color:var(--parchment);}
+  .badge{display:inline-block; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+    padding:2px 9px; border-radius:999px; vertical-align:middle; white-space:nowrap;}
+  .badge-quote{background:var(--gold); color:#241a05; font-weight:bold;}
+  .badge-summary{border:1px solid var(--gold); color:var(--gold-bright);}
+  .controls{margin:30px 0 6px;}
+  .control-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0;}
+  .control-label{font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--violet); width:86px; flex:none;}
+  .chip{font-family:inherit; font-size:.88rem; cursor:pointer; color:var(--parchment);
+    background:transparent; border:1px solid var(--line); border-radius:999px; padding:6px 14px; transition:all .15s;}
+  .chip:hover{border-color:var(--gold); color:var(--gold-bright);}
+  .chip.active{background:var(--gold); border-color:var(--gold); color:#241a05; font-weight:bold;}
+  .chip.theme.active{background:var(--violet); border-color:var(--violet); color:#fff;}
+  .count-line{color:var(--parchment-dim); font-size:.9rem; font-style:italic; margin:14px 0 0;}
+  .timeline-box{margin:26px 0 4px; background:rgba(37,24,56,.6); border:1px solid var(--line); border-radius:12px; padding:18px 14px 8px; overflow-x:auto;}
+  .timeline-box h3{font-weight:normal; font-size:.78rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); text-align:center; margin-bottom:6px;}
+  .timeline{position:relative; min-width:760px; height:118px;}
+  .timeline .axis{position:absolute; left:1%; right:1%; top:52px; height:2px;
+    background:linear-gradient(90deg, rgba(201,162,39,.15), var(--gold), rgba(201,162,39,.15));}
+  .tick{position:absolute; top:44px; transform:translateX(-50%); color:var(--parchment-dim); font-size:.66rem; text-align:center;}
+  .tick::before{content:""; display:block; width:1px; height:9px; background:var(--parchment-dim); margin:0 auto 2px;}
+  .dot{position:absolute; top:52px; transform:translate(-50%,-50%); width:13px; height:13px; border-radius:50%;
+    background:var(--violet); border:2px solid #d9c9f5; cursor:pointer; transition:all .15s; z-index:2;}
+  .dot:hover{background:var(--gold-bright);}
+  .dot.active{background:var(--gold); border-color:#fff2c4; box-shadow:0 0 0 5px rgba(201,162,39,.3);}
+  .dot-label{position:absolute; transform:translateX(-50%); width:104px; text-align:center; font-size:.68rem; line-height:1.25; color:var(--parchment-dim); cursor:pointer;}
+  .dot-label:hover{color:var(--gold-bright);}
+  .dot-label b{display:block; color:var(--parchment); font-weight:normal; font-size:.72rem;}
+  section.reading{margin-top:44px;}
+  .reading-head{border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:8px;}
+  .reading-head h2{font-weight:normal; font-size:1.65rem; color:#f7efdb;}
+  .reading-head h2 .day{color:var(--gold-bright);}
+  .reading-intro{color:var(--parchment-dim); max-width:860px; margin-top:6px; font-size:.97rem;}
+  .segment{margin:22px 0 8px;}
+  .scripture{background:linear-gradient(180deg,#f6ecd2,#eee0ba); color:var(--ink-on-parchment);
+    border-left:5px solid var(--gold); border-radius:8px; padding:16px 20px 13px; cursor:pointer;
+    box-shadow:0 4px 18px rgba(0,0,0,.35); transition:box-shadow .15s, transform .15s;}
+  .scripture:hover{box-shadow:0 6px 24px rgba(0,0,0,.5);}
+  .scripture.active{outline:2px solid var(--gold-bright); outline-offset:2px;}
+  .scripture .ref{font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:#7a5b12; margin-bottom:5px;}
+  .scripture p{font-size:1.06rem; line-height:1.65;}
+  .scripture .src-note{font-size:.78rem; color:#6d5a33; margin-top:7px; font-style:italic;}
+  .entries{margin:14px 0 4px 14px; border-left:2px solid var(--line); padding-left:18px; display:grid; gap:12px;}
+  .entry{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:15px 18px 13px;}
+  .entry-top{display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap;}
+  .author{color:var(--gold-bright); font-size:1.05rem;}
+  .author-meta{color:var(--parchment-dim); font-size:.82rem;}
+  .work{color:var(--parchment); font-style:italic; font-size:.9rem; margin-top:2px;}
+  .work .ref{font-style:normal; color:var(--parchment-dim);}
+  .entry p.text{margin-top:9px; font-size:.99rem; color:#efe6cf;}
+  .entry p.text + p.text{margin-top:7px;}
+  .themes-line{margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;}
+  .theme-tag{font-size:.7rem; letter-spacing:.06em; border:1px solid var(--violet-deep); color:#c4aef0;
+    border-radius:999px; padding:2px 9px; cursor:pointer; background:rgba(91,58,142,.18);}
+  .theme-tag:hover{border-color:var(--violet); color:#e2d4ff;}
+  .empty-note{color:var(--parchment-dim); font-style:italic; margin:16px 0;}
+  footer{margin-top:60px; border-top:1px solid var(--line); padding-top:18px; color:var(--parchment-dim); font-size:.86rem;}
+  footer a{color:var(--gold-bright);}
+  @media (max-width:640px){ .entries{margin-left:4px; padding-left:10px;} .control-label{width:100%;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Second Sunday of Advent · Year B · 6 December 2026</div>
+    <h1>Prepare the Way:<br><em>Two Thousand Years of Advent Voices</em></h1>
+    <p class="subtitle">On this Sunday the Church reads Isaiah’s consolation, Psalm 85, Peter’s patience, and the
+      opening cry of Mark’s Gospel. Walk verse by verse through those readings with the men and women who have
+      pondered them for twenty centuries — Church Fathers, monks, schoolmen, and the modern Church.</p>
+    <div class="candles" aria-hidden="true">
+      <div class="candle c1"><div class="flame"></div></div>
+      <div class="candle c2"><div class="flame"></div></div>
+    </div>
+    <div class="candle-note">Two violet candles are lit — the second week of Advent.</div>
+    <div class="legend">
+      <strong>How to read the badges.</strong>
+      <span class="badge badge-quote">Direct quotation</span> = the author’s own words, quoted from a public-domain
+      translation. <span class="badge badge-summary">Summary</span> = a faithful summary in our own words, used where
+      no public-domain translation could be verified — a summary is never dressed up as a quotation.
+      Scripture is quoted from the public-domain <strong>Douay–Rheims</strong> translation. Full bibliography in
+      <strong>SOURCES.md</strong>.
+    </div>
+  </header>
+
+  <div class="timeline-box">
+    <h3>Twenty Centuries — click a witness to see only their voice</h3>
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+  <div class="controls">
+    <div class="control-row" id="reading-tabs"><span class="control-label">Reading</span></div>
+    <div class="control-row" id="era-chips"><span class="control-label">Era</span></div>
+    <div class="control-row" id="theme-chips"><span class="control-label">Theme</span></div>
+    <div class="count-line" id="count-line"></div>
+  </div>
+
+  <main id="main"></main>
+
+  <footer>
+    <p>Built for the poidh bounty “Explore 2,000 years of Catholic commentary on Advent readings”
+      (poidh site bounty #1572 · on-chain bounty 586, Base). Code released under the MIT License;
+      all quoted patristic and scriptural texts are in the public domain. Summaries of modern addresses are
+      our own words. See <strong>SOURCES.md</strong> for the complete audit trail of every quotation.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============ SCRIPTURE (Douay–Rheims, public domain) ============ */
+const READINGS = [
+  { id:"isaiah", title:"Isaiah 40 : 1–5, 9–11", day:"First Reading",
+    intro:"The second half of Isaiah opens with a shout of consolation to a people in exile. For the Church these verses are the very sound of Advent: a voice in the desert, a highway built for God, and a Shepherd who carries lambs in His bosom.",
+    segments:[
+      { id:"i1", ref:"Isaiah 40 : 1–2", text:"Be comforted, be comforted, my people, saith your God. Speak ye to the heart of Jerusalem, and call to her: for her evil is come to an end, her iniquity is forgiven: she hath received of the hand of the Lord double for all her sins." },
+      { id:"i2", ref:"Isaiah 40 : 3–5", text:"The voice of one crying in the desert: Prepare ye the way of the Lord, make straight in the wilderness the paths of our God. Every valley shall be exalted, and every mountain and hill shall be made low, and the crooked shall become straight, and the rough ways plain. And the glory of the Lord shall be revealed, and all flesh together shall see, that the mouth of the Lord hath spoken." },
+      { id:"i3", ref:"Isaiah 40 : 9–11", text:"Get thee up upon a high mountain, thou that bringest good tidings to Sion: lift up thy voice with strength, thou that bringest good tidings to Jerusalem: lift it up, fear not. Say to the cities of Juda: Behold your God: Behold the Lord God shall come with strength, and his arm shall rule: Behold his reward is with him and his work is before him. He shall feed his flock like a shepherd: he shall gather together the lambs with his arm, and shall take them up in his bosom, and he himself shall carry the ewes that are with young." }
+    ]},
+  { id:"psalm", title:"Psalm 85 : 9–14", day:"Responsorial Psalm",
+    intro:"In the Latin Vulgate — and therefore in St Augustine’s commentary — this is Psalm 84; the Lectionary follows the Hebrew numbering, Psalm 85. Its images govern the whole season: mercy and truth meeting, justice and peace kissing, truth springing out of the earth.",
+    note:"Douay–Rheims text (from the Vulgate, Psalm 84), with verse numbers following the Hebrew/Lectionary numbering.",
+    segments:[
+      { id:"p1", ref:"Psalm 85 : 9–10", text:"I will hear what the Lord God will speak in me: for he will speak peace unto his people: and unto his saints: and unto them that are converted to the heart. Surely his salvation is near to them that fear him: that glory may dwell in our land." },
+      { id:"p2", ref:"Psalm 85 : 11–12", text:"Mercy and truth have met each other: justice and peace have kissed. Truth is sprung out of the earth: and justice hath looked down from heaven." },
+      { id:"p3", ref:"Psalm 85 : 13–14", text:"For the Lord will give goodness: and our earth shall yield her fruit. Justice shall walk before him: and shall set his steps in the way." }
+    ]},
+  { id:"peter", title:"2 Peter 3 : 8–14", day:"Second Reading",
+    intro:"The apostle answers the scoffers’ question — “Where is the promise of His coming?” — with the Church’s Advent patience: God’s clock is not ours, His delay is mercy, and the world is reserved for a fire that will not end it, but renew it.",
+    segments:[
+      { id:"q1", ref:"2 Peter 3 : 8–9", text:"But of this one thing be not ignorant, my beloved, that one day with the Lord is as a thousand years, and a thousand years as one day. The Lord delayeth not his promise, as some imagine, but dealeth patiently for your sake, not willing that any should perish, but that all should return to penance." },
+      { id:"q2", ref:"2 Peter 3 : 10–12", text:"But the day of the Lord shall come as a thief, in which the heavens shall pass away with great violence, and the elements shall be melted with heat, and the earth and the works which are in it, shall be burnt up. Seeing then that all these things are to be dissolved, what manner of people ought you to be in holy conversation and godliness? Looking for and hasting unto the coming of the day of the Lord, by which the heavens being on fire shall be dissolved, and the elements shall melt with the burning heat?" },
+      { id:"q3", ref:"2 Peter 3 : 13–14", text:"But we look for new heavens and a new earth according to his promises, in which justice dwelleth. Wherefore, dearly beloved, waiting for these things, be diligent that you may be found before him unspotted and blameless in peace." }
+    ]},
+  { id:"mark", title:"Mark 1 : 1–8", day:"Gospel",
+    intro:"Mark wastes no words: no infancy narrative — only a title, two prophets, and a voice. St Thomas Aquinas wove the Fathers’ comments on these eight verses into his Catena Aurea, the “Golden Chain”; many entries below are drawn from it, each under its own author’s name.",
+    segments:[
+      { id:"m1", ref:"Mark 1 : 1–3", text:"The beginning of the gospel of Jesus Christ, the Son of God. As it is written in Isaias the prophet: Behold I send my angel before thy face, who shall prepare the way before thee. The voice of one crying in the desert: Prepare ye the way of the Lord, make straight his paths." },
+      { id:"m2", ref:"Mark 1 : 4–5", text:"John was in the desert baptizing, and preaching the baptism of penance for the remission of sins. And there went out to him all the country of Judea, and all they of Jerusalem, and were baptized by him in the river of Jordan, confessing their sins." },
+      { id:"m3", ref:"Mark 1 : 6–8", text:"And John was clothed with camel’s hair, and a leathern girdle about his loins; and he ate locusts and wild honey. And he preached, saying: There cometh after me one mightier than I, the latchet of whose shoes I am not worthy to stoop down and loose. I have baptized you with water; but he shall baptize you with the Holy Ghost." }
+    ]}
+];
+
+/* ============ AUTHORS ============ */
+const ERAS = { fathers:"Church Fathers", medieval:"Medieval", monastic:"Monastic", modern:"Modern" };
+const AUTHORS = {
+  irenaeus:  { name:"St Irenaeus of Lyons", years:"c. 130 – c. 202", year:185, era:"fathers", blurb:"Bishop of Lyons; he had heard St Polycarp, who had known the Apostle John." },
+  hilary:    { name:"St Hilary of Poitiers", years:"c. 300 – 368", year:360, era:"fathers", blurb:"Bishop of Poitiers, “Athanasius of the West,” Doctor of the Church." },
+  chrysostom:{ name:"St John Chrysostom", years:"c. 349 – 407", year:400, era:"fathers", blurb:"Archbishop of Constantinople, the “Golden-Mouthed” preacher, Doctor of the Church." },
+  augustine: { name:"St Augustine of Hippo", years:"354 – 430", year:425, era:"fathers", blurb:"Bishop of Hippo, Doctor of Grace." },
+  cyril:     { name:"St Cyril of Alexandria", years:"c. 376 – 444", year:440, era:"fathers", blurb:"Patriarch of Alexandria, Doctor of the Church." },
+  gregory:   { name:"St Gregory the Great", years:"c. 540 – 604", year:595, era:"fathers", blurb:"Pope and Doctor of the Church; his Gospel homilies shaped Advent preaching." },
+  bede:      { name:"The Venerable Bede", years:"c. 673 – 735", year:730, era:"fathers", blurb:"Monk of Jarrow, Doctor of the Church — counted the last of the Western Fathers." },
+  theophylact:{ name:"Bl. Theophylact of Ohrid", years:"c. 1050 – c. 1107", year:1095, era:"medieval", blurb:"Byzantine archbishop and commentator on the Gospels." },
+  bernard:   { name:"St Bernard of Clairvaux", years:"1090 – 1153", year:1140, era:"monastic", blurb:"Abbot of Clairvaux, Doctor of the Church, the “Mellifluous Doctor.”" },
+  aquinas:   { name:"St Thomas Aquinas", years:"1225 – 1274", year:1268, era:"medieval", blurb:"Dominican friar, the “Angelic Doctor”; compiler of the Catena Aurea." },
+  catechism: { name:"Catechism of the Catholic Church", years:"1992", year:1992, era:"modern", blurb:"Promulgated by St John Paul II — the modern Church’s own synthesis." },
+  benedict:  { name:"Pope Benedict XVI", years:"Angelus, 2011", year:2011, era:"modern", blurb:"Angelus on this very Sunday — the Second Sunday of Advent, Year B, 4 December 2011." },
+  francis:   { name:"Pope Francis", years:"Angelus, 2020", year:2020, era:"modern", blurb:"Angelus on this very Sunday — the Second Sunday of Advent, Year B, 6 December 2020." }
+};
+
+/* ============ THEMES ============ */
+const THEMES = {
+  comfort:"Comfort my people",
+  prepare:"Prepare the way",
+  repentance:"Repentance & baptism",
+  patience:"The patience of God",
+  newcreation:"New heavens & a new earth",
+  voice:"The Voice and the Word",
+  truth:"Mercy & truth · Truth from the earth"
+};
+
+/* ============ COMMENTARY ENTRIES ============
+   type "quote"   = author's own words, from a public-domain translation (see SOURCES.md).
+   type "summary" = our own words, where no public-domain translation could be verified. */
+const ENTRIES = [
+/* ---------- ISAIAH 40 ---------- */
+{ seg:"i1", author:"aquinas", type:"summary", work:"Exposition on Isaiah (Expositio super Isaiam ad litteram)", ref:"on chapter 40",
+  text:"Thomas notes that with chapter 40 the prophet turns from reproof to consolation: after the captivity, God speaks “to the heart” of Jerusalem. In his reading, the “double” she has received for her sins is a punishment now fully satisfied — so Advent’s first word to the sinner is not denial of guilt, but comfort grounded in pardon.",
+  themes:["comfort"] },
+{ seg:"i1", author:"bernard", type:"summary", work:"Sermons on Advent (Sermones in Adventu Domini)", ref:"especially Sermon 5, on the three comings of Christ",
+  text:"Bernard’s Advent sermons distinguish three comings of the Lord: in the flesh at Bethlehem, in glory at the end of the world — and a middle coming, hidden and spiritual, in which Christ comes even now into the soul that makes Him room. It is this middle coming that answers Isaiah’s “Comfort ye”: the Word arrives as consolation in the heart that awaits Him with desire.",
+  themes:["comfort"] },
+{ seg:"i1", author:"benedict", type:"summary", work:"Angelus address", ref:"Second Sunday of Advent (Year B), 4 December 2011",
+  text:"Benedict took up Isaiah’s cry — “Comfort, comfort my people” — as God’s own tenderness toward a humanity living as if in exile, and set it beside John’s “Prepare the way of the Lord”: the desert road of Advent is built by conversion, in a heart that straightens its ways for the God who comes to console it.",
+  themes:["comfort","prepare"] },
+{ seg:"i2", author:"irenaeus", type:"quote", work:"Against Heresies", ref:"Book III, chapter 9, §1",
+  text:"There is therefore one and the same God, the Father of our Lord, who also promised, through the prophets, that He would send His forerunner; and His salvation — that is, His Word — He caused to be made visible to all flesh, [the Word] Himself being made incarnate, that in all things their King might become manifest.",
+  themes:["voice","prepare"] },
+{ seg:"i2", author:"chrysostom", type:"quote", work:"Homilies on the Gospel of Matthew", ref:"Homily 10, §3 (on Matthew 3)",
+  text:"See, at least, how both the prophet and the Baptist go upon the same ideas, although not upon the same words. Thus the prophet says that he shall come saying, Prepare ye the way of the Lord, make his paths straight. And he himself when he had come said, Bring forth fruits meet for repentance, which corresponds with, Prepare ye the way of the Lord. Do you see that both by the words of the prophet, and by his own preaching, this one thing is manifested alone; that he had come, making a way and preparing beforehand, not bestowing the gift, which was the remission, but ordering in good time the souls of such as should receive the God of all.",
+  themes:["prepare","voice"] },
+{ seg:"i2", author:"chrysostom", type:"quote", work:"Homilies on the Gospel of Matthew", ref:"Homily 10, §3 (on Isaiah 40:4–5, by way of Luke 3:5–6)",
+  text:"When he says, Every valley shall be filled, and every mountain and hill shall be brought low, and the rough ways shall be made smooth; he is signifying the exaltation of the lowly, the humiliation of the self-willed, the hardness of the law changed into easiness of faith. For it is no longer toils and labors, says he, but grace, and forgiveness of sins, affording great facility of salvation.",
+  themes:["prepare"] },
+{ seg:"i2", author:"gregory", type:"summary", work:"Homilies on the Gospels", ref:"Book I, Homily 20 (on Luke 3:1–11)",
+  text:"Preaching on Luke’s account of the Baptist, Gregory turns Isaiah’s road-works into a map of the soul: the valleys are humble hearts, filled with grace; the mountains are the proud, brought low; crooked wills are made straight and rough tempers smoothed — so that the Lord may find a road into us. The way of the Lord, for Gregory, is prepared in the heart before it is seen in the world.",
+  themes:["prepare"] },
+{ seg:"i3", author:"cyril", type:"summary", work:"Commentary on Isaiah", ref:"Book IV, on Isaiah 40:9–11",
+  text:"Cyril hears in the herald on the high mountain the preaching of the Gospel itself. “Behold your God” announces a Lord who comes with strength and whose reward is with Him — yet the same Lord gathers the lambs in His arm and carries them in His bosom: for Cyril, the Shepherd’s gentleness toward the newly enlightened, whom He bears tenderly rather than drives.",
+  themes:["comfort"] },
+
+/* ---------- PSALM 85 ---------- */
+{ seg:"p1", author:"augustine", type:"quote", work:"Expositions of the Psalms (Enarrationes in Psalmos)", ref:"on Psalm 84 (Vulgate) = Psalm 85, §8 (on v. 10)",
+  text:"It is not in space that any one is far from God, but in affections. You love God, you are near unto Him. You hate God, you are far off. You are standing in the same place, both while you are near and far off. … Nevertheless, His salvation is near them that fear Him, that glory may dwell in our land.",
+  themes:["comfort"] },
+{ seg:"p1", author:"francis", type:"summary", work:"Angelus address", ref:"Second Sunday of Advent (Year B), 6 December 2020",
+  text:"Preaching on this Sunday’s readings, Francis lingered over the psalm’s plea — “Lord, let us see your mercy, and give us your salvation” — and joined it to Isaiah’s “Comfort my people”: God consoles His people not with words alone but by drawing close to them, and He asks consoled hearts to become, in their turn, consolers who prepare His way.",
+  themes:["comfort","prepare"] },
+{ seg:"p2", author:"augustine", type:"quote", work:"Expositions of the Psalms (Enarrationes in Psalmos)", ref:"on Psalm 84 (Vulgate) = Psalm 85, §9 (on v. 11)",
+  text:"Mercy and truth have met together: righteousness and peace have kissed each other. Do righteousness, and you shall have peace; that righteousness and peace may kiss each other. For if you love not righteousness, you shall not have peace. … Love also righteousness: for these two, righteousness and peace, are friends; they kiss one another: if you love not the friend of peace, peace itself will not love you, nor come unto you.",
+  themes:["truth"] },
+{ seg:"p2", author:"augustine", type:"quote", work:"Expositions of the Psalms (Enarrationes in Psalmos)", ref:"on Psalm 84 (Vulgate) = Psalm 85, §10 (on v. 12)",
+  text:"Truth has sprung out of the earth: Christ is born of a woman. The Son of God has come forth of the flesh. What is truth? The Son of God. What is the earth? Flesh. Ask whence Christ was born, and you see that Truth is sprung out of the earth. … In order that righteousness might look down from heaven, that is, in order that men might be justified by Divine grace, Truth was born of the Virgin Mary.",
+  themes:["truth"] },
+{ seg:"p2", author:"augustine", type:"quote", work:"Expositions of the Psalms (Enarrationes in Psalmos)", ref:"on Psalm 84 (Vulgate) = Psalm 85, §11 (a second sense of v. 12)",
+  text:"On the same passage we may mention another meaning. Truth is sprung out of the earth: confession from man. For thou, O man, wast a sinner. … If being unrighteous you confess yourself to be so, truth has sprung out of the earth. … Let us spare this man, for he spares not himself: let us pardon him, for he himself confesses.",
+  themes:["truth","repentance"] },
+{ seg:"p2", author:"bernard", type:"summary", work:"Homilies in Praise of the Virgin Mother (Super Missus est)", ref:"Homily 2, on Luke 1:26–38; cf. the Advent Sermons",
+  text:"Bernard returns again and again to “Truth is sprung out of the earth.” In his homilies on the Annunciation, the blessed earth from which Truth springs is the Virgin Mary — earth untouched by the curse, whose humility became the soil of the Incarnation. And he turns the verse upon his hearers: let your own earth, watered by compunction, bring forth truth in confession.",
+  themes:["truth"] },
+{ seg:"p3", author:"augustine", type:"quote", work:"Expositions of the Psalms (Enarrationes in Psalmos)", ref:"on Psalm 84 (Vulgate) = Psalm 85, §12 (on v. 13)",
+  text:"He will give unto you the sweetness of working righteousness, so that righteousness shall begin to delight you, whom before unrighteousness delighted: so that thou who at first delighted in drunkenness, shall rejoice in sobriety: and thou who at first rejoiced in theft, so as to take from another man what you had not, shall seek to give to him that has not that which you have.",
+  themes:["newcreation"] },
+{ seg:"p3", author:"augustine", type:"quote", work:"Expositions of the Psalms (Enarrationes in Psalmos)", ref:"on Psalm 84 (Vulgate) = Psalm 85, §13 (on v. 14)",
+  text:"Therefore John too, when he was baptizing in the water of repentance, and would have men come to him repenting of their former deeds, spoke thus: Prepare the way of the Lord, make His paths straight. … Before you confessed your sins, you had shut up the way of God: there was no way by which He might come unto you. Confess your past life, and you open a way; and Christ shall come unto you, and shall place His steps in the way, that He may guide you with His own footsteps.",
+  themes:["prepare","repentance"] },
+
+/* ---------- 2 PETER 3 ---------- */
+{ seg:"q1", author:"augustine", type:"summary", work:"Letter 199, to Hesychius", ref:"On the end of the world (c. 419)",
+  text:"Writing to Hesychius, who hoped to calculate the end, Augustine refuses all arithmetic of the last day. Peter’s “one day with the Lord is as a thousand years” (with Psalm 90:4) means that God’s measure of time is not ours: what looks like delay is the patience of a God who is not slow, but unwilling that any should perish. The day will come as a thief precisely because it cannot be computed — and the waiting is given us for repentance.",
+  themes:["patience"] },
+{ seg:"q1", author:"benedict", type:"summary", work:"Angelus address", ref:"Second Sunday of Advent (Year B), 4 December 2011",
+  text:"Reflecting on the Second Letter of Peter, Benedict dwelt on God’s arithmetic: “with the Lord one day is like a thousand years.” The Lord’s apparent slowness, he taught, is patience stretched out for our conversion — He desires that no one perish, but that all come to repentance before the day arrives, unannounced, “like a thief.”",
+  themes:["patience"] },
+{ seg:"q2", author:"bede", type:"summary", work:"Commentary on the Catholic Epistles", ref:"on 2 Peter 3",
+  text:"Bede follows the pattern of the chapter itself: as the ancient world was overwhelmed by water, so this world is reserved for fire — yet a fire that purges rather than simply destroys. And on Peter’s question, “what manner of persons ought ye to be?”, he turns doctrine into Advent watchfulness: since all these things are to be dissolved, the only treasure that survives the fire is a holy and godly life.",
+  themes:["newcreation","patience"] },
+{ seg:"q2", author:"aquinas", type:"summary", work:"Summa Theologiae, Supplement", ref:"q. 74 — On the fire of the final conflagration",
+  text:"Thomas treats the fire of which Peter speaks (2 Peter 3:10–12) as a cleansing of the world: the elements will be purified of corruption, not reduced to nothing, so that the universe may be made fit for the glory of the risen. The fire serves renewal — it is the world’s own Advent, waiting to be made new.",
+  themes:["newcreation"] },
+{ seg:"q3", author:"aquinas", type:"summary", work:"Summa Theologiae, Supplement", ref:"q. 91 — On the quality of the world after the judgment",
+  text:"On Peter’s promise of “new heavens and a new earth, in which justice dwelleth,” Thomas teaches that the world will be renewed in glory rather than annihilated: its substance remains, its quality is changed — brightness, order and rest answering to the state of glorified man, whose home it will be.",
+  themes:["newcreation"] },
+{ seg:"q3", author:"catechism", type:"summary", work:"Catechism of the Catholic Church", ref:"§§1042–1050 (esp. 1042 and 1048)",
+  text:"The Catechism gathers Peter’s promise into the Church’s hope: at the end of time God will establish “new heavens and a new earth” (2 Peter 3:13); the universe itself will be transformed, definitively freed from the slavery of sin and death, and God will be “all in all” in eternal life.",
+  themes:["newcreation"] },
+{ seg:"q3", author:"francis", type:"summary", work:"Angelus address", ref:"Second Sunday of Advent (Year B), 6 December 2020",
+  text:"Francis joined Peter’s promise to Advent’s waiting: because we await “new heavens and a new earth in which justice dwells,” the Christian prepares not by fear but by diligence — striving to be found by the Lord “without spot or blemish, and at peace” when He comes.",
+  themes:["newcreation","patience"] },
+
+/* ---------- MARK 1 ---------- */
+{ seg:"m1", author:"bede", type:"quote", work:"Commentary on the Gospel of Mark", ref:"Book I, on Mark 1:1 · as gathered in Aquinas, Catena Aurea on Mark",
+  text:"The beginning of this Gospel should be compared with that of Matthew, in which it is said, “The book of the generation of Jesus Christ, the Son of David, the Son of Abraham.” But here He is called “the Son of God.” … Fitly again, he who was beginning his book with the first preaching of the Gospel, chose rather to call Jesus Christ, “the Son of God;” for it belonged to the human nature to take upon Him the reality of our flesh, of the race of the patriarchs, and it was the work of Divine power to preach the Gospel to the world.",
+  themes:["voice"] },
+{ seg:"m1", author:"hilary", type:"quote", work:"On the Trinity (De Trinitate)", ref:"Book III, §11 · as gathered in Aquinas, Catena Aurea on Mark 1:1",
+  text:"He has testified, that Christ was the Son of God, not in name only, but by His own proper nature. We are the sons of God, but He is not a son as we are; for He is the very and proper Son, by origin, not by adoption; in truth, not in name; by birth, not by creation.",
+  themes:["voice"] },
+{ seg:"m1", author:"theophylact", type:"quote", work:"Explanation of the Gospel of Mark", ref:"on Mark 1:2 · as gathered in Aquinas, Catena Aurea on Mark",
+  text:"The Forerunner of Christ, therefore, is called an angel, on account of his angelic life and lofty reverence. Again, where he says, “Before thy face,” it is as if he said, Thy messenger is near thee: whence is shewn the intimate connection of the Forerunner with Christ; for those walk next to kings who are their greatest friends. … For by baptism he prepared the minds of the Jews to receive Christ.",
+  themes:["prepare"] },
+{ seg:"m1", author:"bede", type:"quote", work:"Commentary on the Gospel of Mark", ref:"Book I, on Mark 1:3 · as gathered in Aquinas, Catena Aurea on Mark",
+  text:"But as John might be called an angel, because he went before the face of the Lord by his preaching, so he might also be rightly called a voice, because, by his sound, he preceded the Word of the Lord. … For whosoever preaches a right faith and good works, what else does he but prepare the way for the Lord’s coming to the hearts of His hearers, that the power of grace might penetrate these hearts, and the light of truth shine in them?",
+  themes:["voice","prepare"] },
+{ seg:"m1", author:"benedict", type:"summary", work:"Angelus address", ref:"Second Sunday of Advent (Year B), 4 December 2011",
+  text:"Benedict presented John the Baptist as Advent’s great guide: a voice crying in the desert that still calls out, “Prepare the way of the Lord,” summoning every heart out of the wilderness of indifference to make its paths straight by a conversion of life.",
+  themes:["prepare","voice"] },
+{ seg:"m2", author:"bede", type:"quote", work:"Commentary on the Gospel of Mark", ref:"Book I, on Mark 1:4 · as gathered in Aquinas, Catena Aurea on Mark",
+  text:"It is evident that John not only preached, but also gave to some the baptism of repentance; but he could not give baptism for the remission of sins. For the remission of sins is only given to us by the baptism of Christ. It is therefore only said, “Preaching the baptism of repentance for the remission of sins;” for he “preached” a baptism which could remit sins, since he could not give it.",
+  themes:["repentance"] },
+{ seg:"m3", author:"chrysostom", type:"quote", work:"Attributed to St John Chrysostom in the Greek catena of Victor of Antioch", ref:"on Mark 1:6 · as gathered in Aquinas, Catena Aurea on Mark",
+  text:"Because indeed John preached repentance, he wore the marks of repentance in his garment and in his food.",
+  themes:["repentance"] },
+{ seg:"m3", author:"gregory", type:"quote", work:"St Gregory the Great, on Mark 1:7", ref:"as gathered in Aquinas, Catena Aurea on Mark",
+  text:"Rightly then does he proclaim himself unworthy to loose his shoe-latchet, as if he said openly, I cannot make bare the feet of the Redeemer, for I usurp not the name of the Bridegroom, a thing which is above my deserts.",
+  themes:["voice"] },
+{ seg:"m3", author:"bede", type:"quote", work:"Commentary on the Gospel of Mark", ref:"Book I, on Mark 1:7–8 · as gathered in Aquinas, Catena Aurea on Mark",
+  text:"Thus then John proclaims the Lord not yet as God, or the Son of God, but only as a man mightier than himself. … He subjoins, as if covertly declaring that he was the true God, “I baptize you with water, but he shall baptize you with the Holy Ghost.” For who can doubt that none other but God can give the grace of the Holy Ghost. … Now we are baptized by the Lord in the Holy Ghost, not only when in the day of our baptism, we are washed in the fount of life, to the remission of our sins, but also daily by the grace of the same Spirit we are inflamed, to do those things which please God.",
+  themes:["repentance"] }
+];
+
+/* ============ APP LOGIC ============ */
+const state = { reading:"all", era:"all", theme:"all", author:"all", seg:null };
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const segIndex = {};
+READINGS.forEach(r => r.segments.forEach(s => segIndex[s.id] = { reading:r, segment:s }));
+const readingOfSeg = id => segIndex[id].reading.id;
+
+/* ---- timeline ---- */
+(function buildTimeline(){
+  const tl = document.getElementById("timeline");
+  const lo = 100, hi = 2026;
+  const pos = y => 1 + (Math.sqrt((y-lo)/(hi-lo)) * 98);
+  [100, 500, 1000, 1500, 1900].forEach(c => {
+    const t = document.createElement("div"); t.className = "tick";
+    t.style.left = pos(c) + "%"; t.textContent = c === 100 ? "c. 100" : String(c);
+    tl.appendChild(t);
+  });
+  Object.keys(AUTHORS).forEach((key, i) => {
+    const a = AUTHORS[key];
+    const d = document.createElement("div"); d.className = "dot"; d.dataset.author = key;
+    d.style.left = pos(a.year) + "%"; d.title = a.name;
+    d.addEventListener("click", () => toggleAuthor(key));
+    tl.appendChild(d);
+    const l = document.createElement("div"); l.className = "dot-label";
+    l.style.left = pos(a.year) + "%"; l.style.top = (i % 2 === 0) ? "66px" : "88px";
+    l.innerHTML = "<b>" + esc(a.name.replace(/^St /,"").replace(/^Bl\. /,"").replace(/^The Venerable /,"")) + "</b>" + esc(a.years);
+    l.addEventListener("click", () => toggleAuthor(key));
+    tl.appendChild(l);
+  });
+})();
+function toggleAuthor(key){
+  state.author = (state.author === key) ? "all" : key;
+  document.querySelectorAll(".dot").forEach(d => d.classList.toggle("active", d.dataset.author === state.author));
+  render();
+}
+
+/* ---- chips ---- */
+function chipRow(elId, items, get, set){
+  const row = document.getElementById(elId);
+  items.forEach(([val, label, cls]) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (cls ? " " + cls : ""); b.textContent = label; b.dataset.val = val;
+    b.addEventListener("click", () => { set(val); chipRowRefresh(elId, get); render(); });
+    row.appendChild(b);
+  });
+  chipRowRefresh(elId, get);
+}
+function chipRowRefresh(elId, get){
+  document.querySelectorAll("#" + elId + " .chip").forEach(c => c.classList.toggle("active", c.dataset.val === get()));
+}
+chipRow("reading-tabs", [["all","All readings"],["isaiah","Isaiah 40"],["psalm","Psalm 85"],["peter","2 Peter 3"],["mark","Mark 1"]], () => state.reading, v => state.reading = v);
+chipRow("era-chips", [["all","All eras"]].concat(Object.keys(ERAS).map(k => [k, ERAS[k] + (k === "modern" ? " summaries" : "")])), () => state.era, v => state.era = v);
+chipRow("theme-chips", [["all","All themes","theme"]].concat(Object.keys(THEMES).map(k => [k, THEMES[k], "theme"])), () => state.theme, v => state.theme = v);
+
+/* ---- render ---- */
+function entryVisible(e){
+  const a = AUTHORS[e.author];
+  if (state.reading !== "all" && readingOfSeg(e.seg) !== state.reading) return false;
+  if (state.era !== "all" && a.era !== state.era) return false;
+  if (state.author !== "all" && e.author !== state.author) return false;
+  if (state.theme !== "all" && !e.themes.includes(state.theme)) return false;
+  return true;
+}
+function render(){
+  const main = document.getElementById("main");
+  let shown = 0, html = "";
+  READINGS.forEach(r => {
+    if (state.reading !== "all" && state.reading !== r.id) return;
+    let rHtml = "";
+    r.segments.forEach(s => {
+      const es = ENTRIES.filter(e => e.seg === s.id && entryVisible(e));
+      if (!es.length) return;
+      shown += es.length;
+      rHtml += '<div class="segment"><div class="scripture' + (state.seg === s.id ? " active" : "") + '" data-seg="' + s.id + '" title="Click to highlight this passage">' +
+        '<div class="ref">' + esc(s.ref) + '</div><p>' + esc(s.text) + "</p>" +
+        (r.note ? '<div class="src-note">' + esc(r.note) + "</div>" : "") + "</div>";
+      rHtml += '<div class="entries">';
+      es.forEach(e => {
+        const a = AUTHORS[e.author];
+        rHtml += '<article class="entry"><div class="entry-top"><div>' +
+          '<span class="author">' + esc(a.name) + '</span> <span class="author-meta">· ' + esc(a.years) + " · " + esc(ERAS[a.era]) + "</span>" +
+          '<div class="work">' + esc(e.work) + ' <span class="ref">— ' + esc(e.ref) + "</span></div></div>" +
+          '<span class="badge ' + (e.type === "quote" ? "badge-quote" : "badge-summary") + '">' + (e.type === "quote" ? "Direct quotation" : "Summary") + "</span></div>" +
+          e.text.split("\n").map(p => '<p class="text">' + esc(p) + "</p>").join("") +
+          '<div class="themes-line">' + e.themes.map(t => '<span class="theme-tag" data-theme="' + t + '">' + esc(THEMES[t]) + "</span>").join("") + "</div></article>";
+      });
+      rHtml += "</div></div>";
+    });
+    if (rHtml) html += '<section class="reading"><div class="reading-head"><h2><span class="day">' + esc(r.day) + " — </span>" + esc(r.title) + "</h2>" +
+      '<p class="reading-intro">' + esc(r.intro) + "</p></div>" + rHtml + "</section>";
+  });
+  main.innerHTML = html || '<p class="empty-note">No meditations match this combination of filters. Loosen a filter above to keep walking.</p>';
+  document.getElementById("count-line").textContent =
+    "Showing " + shown + " of " + ENTRIES.length + " meditations" +
+    (state.author !== "all" ? " — voice of " + AUTHORS[state.author].name + " (click the timeline dot again to clear)" : "") + ".";
+  main.querySelectorAll(".scripture").forEach(el => el.addEventListener("click", () => {
+    state.seg = (state.seg === el.dataset.seg) ? null : el.dataset.seg;
+    main.querySelectorAll(".scripture").forEach(x => x.classList.toggle("active", x.dataset.seg === state.seg));
+  }));
+  main.querySelectorAll(".theme-tag").forEach(el => el.addEventListener("click", () => {
+    state.theme = el.dataset.theme; chipRowRefresh("theme-chips", () => state.theme); render();
+    window.scrollTo({ top: document.querySelector(".controls").offsetTop - 10, behavior:"smooth" });
+  }));
+}
+render();
+</script>
+</body>
+</html>
